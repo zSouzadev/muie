@@ -20,7 +20,7 @@
     <!-- ========== TOPO ========== -->
     <header class="topo">
       <h1 class="entrada">Para você, Sara</h1>
-      <p class="entrada" style="--atraso: .35s">Cada foto aqui guarda um pedaço da nossa história.</p>
+      <p class="entrada" style="--atraso: .35s"></p>
 
       <div class="contador entrada" style="--atraso: .7s" aria-label="Tempo que estamos juntos">
         <div><strong id="c-dias">0</strong><span>dias</span></div>
@@ -37,7 +37,8 @@
 
       <article class="momento">
         <div class="revelar">
-          <button class="foto" type="button" aria-pressed="false">
+          <button class="foto" type="button" aria-haspopup="dialog"
+        data-fotos="imagens/foto1.jpg">
             <img src="imagens/foto1.jpg" alt="Nós dois no nosso primeiro encontro" onerror="this.remove()">
             <span class="segredo">Naquele dia, eu já sabia que era você quem eu queria.</span>
           </button>
@@ -53,9 +54,27 @@ E ainda tivemos conversas profundas enquanto eu deitava em seu colo numa pracinh
         </div>
       </article>
 
+            <article class="momento">
+        <div class="revelar">
+          <button class="foto" type="button" aria-haspopup="dialog"
+        data-fotos="imagens/arraial2.jpg, videos/arraial1.mp4">
+            <img src="imagens/arraial1.jpg" alt="Nós dois durante a viagem" onerror="this.remove()">
+            <span class="segredo">Qualquer lugar fica melhor com você.</span>
+          </button>
+          <p class="dica">Toque na foto.</p>
+        </div>
+        <div class="texto revelar">
+          <h2>O dia do Arraiá</h2>
+          <p>O dia do sítio foi perfeito. Mesmo eu inseguro com o meu corpo, ela me fez sentir seguro. Cada detalhe foi perfeito; ela linda como sempre, provocante. A gente abraçados na piscina, eu indo buscar batata frita para ela várias vezes porque ela estava com vontade, deitados na grama conversando... comendo picolé, tirando fotos e gravando vídeos.
+
+E a melhor parte para mim foi o trajeto de volta no ônibus: ela dormindo no meu ombro enquanto nós ouvíamos TV Girl. Foi uma experiência tão incrível! Faltei ao trabalho para ir com ela e não me arrependo nem um pouco.</p>
+        </div>
+      </article>
+
       <article class="momento">
         <div class="revelar">
-          <button class="foto" type="button" aria-pressed="false">
+          <button class="foto" type="button" aria-haspopup="dialog"
+        data-fotos="imagens/sitio1.jpg, imagens/sitio2.jpg, imagens/sitio3.jpg, videos/sitio1.mp4, videos/sitio2.mp4, videos/sitio3.mp4, videos/sitio4.mp4, videos/sitio5.mp4, videos/sitio6.mp4">
             <img src="imagens/foto2.jpg" alt="Nós dois durante a viagem" onerror="this.remove()">
             <span class="segredo">Qualquer lugar fica melhor com você.</span>
           </button>
@@ -71,7 +90,8 @@ E a melhor parte para mim foi o trajeto de volta no ônibus: ela dormindo no meu
 
       <article class="momento">
         <div class="revelar">
-          <button class="foto" type="button" aria-pressed="false">
+          <button class="foto" type="button" aria-haspopup="dialog"
+        data-fotos="imagens/sitio1.jpg, imagens/sitio-3.jpg, imagens/sitio-4.jpg">
             <img src="imagens/foto3.jpg" alt="Nós dois em um dia comum" onerror="this.remove()">
             <span class="segredo">Os dias simples ao seu lado são meus favoritos.</span>
           </button>
@@ -296,7 +316,7 @@ Eu amo muito ela, amo nossas risadas, as esquisitices dela, seus cachos, seu sor
     }
 
   document.addEventListener("pointerdown", (e) => {
-  if (e.target.closest(".player")) return; // não solta corações em cima do player
+    if (e.target.closest(".player, .lb")) return; // não solta corações em cima do player
   explodirCoracoes(e.clientX, e.clientY);
 });
 
@@ -325,10 +345,10 @@ Eu amo muito ela, amo nossas risadas, as esquisitices dela, seus cachos, seu sor
 
     /* ---------- 5. Foto que revela uma mensagem secreta ---------- */
     document.querySelectorAll(".foto").forEach((foto) => {
-      foto.addEventListener("click", () => {
-        const aberto = foto.classList.toggle("aberto");
-        foto.setAttribute("aria-pressed", aberto);
-      });
+       foto.addEventListener("click", () => {
+    const aberto = foto.classList.toggle("aberto");
+    foto.setAttribute("aria-pressed", aberto);
+  });
     });
 (function () {
   const janela = document.querySelector(".car-janela");
@@ -506,8 +526,7 @@ Eu amo muito ela, amo nossas risadas, as esquisitices dela, seus cachos, seu sor
 (function () {
   const NOME_PLAYLIST = "Nossas músicas";
 
-  /* EDITE AQUI: suas músicas.
-     "cores" é opcional: só é usada se não for possível ler as cores da capa. */
+  
   const FAIXAS = [
     { titulo: "Can't Help Falling In Love (Official Audio)", artista: "Elvis Presley", src: "musicas/musica1.mp3", capa: "capas/capa1.jpg", cores: ["#3fb4ff", "#6a7bff"] },
     { titulo: "Le Parole Lontane", artista: "Måneskin", src: "musicas/musica2.mp3", capa: "capas/capa2.jpg", cores: ["#ff5fa2", "#ffb36b"] },
@@ -530,6 +549,7 @@ Eu amo muito ela, amo nossas risadas, as esquisitices dela, seus cachos, seu sor
   { titulo: "Stupid Song", artista: "Olivia Rodrigo", src: "musicas/musica19.mp3", capa: "capas/capa19.jpg" },
   { titulo: "My Kind of Woman", artista: "Mac Demarco", src: "musicas/musica20.mp3", capa: "capas/capa20.jpg" },
   { titulo: "I Like Her", artista: "Mac Demarco", src: "musicas/musica21.mp3", capa: "capas/capa21.jpg" },
+  { titulo: "Something About You", artista: "Eyedress", src: "musicas/musica22.mp3", capa: "capas/capa22.jpg" },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -545,6 +565,12 @@ Eu amo muito ela, amo nossas risadas, as esquisitices dela, seus cachos, seu sor
   const btnMudo = $("mudo"), volume = $("volume"), btnLista = $("ver-lista"), faixasEl = $("faixas");
 
   const audio = new Audio();
+    // pausa a música enquanto um vídeo da galeria estiver com som, e retoma depois
+  let pausadoPelaGaleria = false;
+  document.addEventListener("galeria-som", (e) => {
+    if (e.detail && !audio.paused) { audio.pause(); pausadoPelaGaleria = true; }
+    else if (!e.detail && pausadoPelaGaleria) { audio.play().catch(() => {}); pausadoPelaGaleria = false; }
+  });
   audio.volume = 0.6;
   let atual = 0;
   let buscando = false;
@@ -755,7 +781,7 @@ Eu amo muito ela, amo nossas risadas, as esquisitices dela, seus cachos, seu sor
     carregar(ordem[p]);
   }
 
-  /* botão aleatório */
+ 
   btnAleatorio.addEventListener("click", () => {
     embaralhando = !embaralhando;
     ordem = embaralhando ? gerarOrdem(atual) : FAIXAS.map((_, i) => i);
@@ -764,9 +790,9 @@ Eu amo muito ela, amo nossas risadas, as esquisitices dela, seus cachos, seu sor
     btnAleatorio.setAttribute("aria-pressed", embaralhando);
   });
 
-  /* botão de repetir: cada clique troca para o próximo modo */
+  
   function aplicarRepeticao() {
-    audio.loop = modoRepeticao === "one";           // "one" usa o loop nativo do áudio, sem falhas entre as repetições
+    audio.loop = modoRepeticao === "one";   
     btnRepetir.dataset.modo = modoRepeticao;
     btnRepetir.classList.toggle("ativo", modoRepeticao !== "off");
     btnRepetir.setAttribute("aria-label", ROTULOS[modoRepeticao]);
@@ -849,6 +875,410 @@ Eu amo muito ela, amo nossas risadas, as esquisitices dela, seus cachos, seu sor
   carregar(0, true, false);
 })();
     
+/* ===================== GALERIA DOS MOMENTOS ===================== */
+(function () {
+  const VELOCIDADE = 80;  // px por segundo com que as fotos rolam sozinhas (negativo = sentido contrário)
+  const K = 4;  
+  const FATOR_VIDEO = 0.35;          // quão rápido o movimento "assenta" depois de arrastar ou de clicar nas setas
+
+  const fotos = [...document.querySelectorAll(".momento .foto")];
+  if (!fotos.length) return;
+
+  /* ---------- monta a galeria (uma vez só) ---------- */
+  const lb = document.createElement("div");
+  lb.className = "lb";
+  lb.hidden = true;
+  lb.inert = true;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Galeria de fotos");
+  lb.innerHTML = `
+    <div class="lb-fundo"></div>
+    <div class="lb-faixa lb-f1"></div>
+    <div class="lb-faixa lb-f2"></div>
+    <div class="lb-faixa lb-f3"></div>
+    <div class="lb-quadro">
+      <div class="lb-palco">
+        <div class="lb-titulao" aria-hidden="true"></div>
+        <div class="lb-roda"></div>
+        <div class="lb-vinheta"></div>
+        <span class="lb-tag lb-anima" style="--i:0"></span>
+        <button class="lb-som" type="button" aria-label="Ativar som do vídeo">🔇</button>
+        <button class="lb-seta lb-ant lb-anima" style="--i:1" type="button" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="lb-seta lb-prox lb-anima" style="--i:1" type="button" aria-label="Próxima foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="lb-legenda">
+          <p class="lb-texto lb-anima" style="--i:2"></p>
+          <span class="lb-contador lb-anima" style="--i:3"></span>
+        </div>
+      </div>
+      <button class="lb-fechar lb-anima" style="--i:4" type="button" aria-label="Fechar galeria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="lb-voo"></div>`;
+  document.body.appendChild(lb);
+
+  const $ = (s) => lb.querySelector(s);
+  const palco = $(".lb-palco"), roda = $(".lb-roda"), voo = $(".lb-voo"), titulao = $(".lb-titulao");
+  const tag = $(".lb-tag"), texto = $(".lb-texto"), contador = $(".lb-contador"), btnFechar = $(".lb-fechar");
+  const btnSom = $(".lb-som");
+  const faixas = [...lb.querySelectorAll(".lb-faixa")];
+
+  const RAIO_FOTO = "28px 28px 110px 28px"; // mesmo arredondamento da foto pequena
+  const RAIO_PALCO = "26px";
+
+  let estado = "fechado";   // "fechado" | "abrindo" | "aberto" | "fechando"
+  let origem = null;
+  let cartas = [], total = 0, centro = -1;
+  let cw = 0, ch = 0, step = 0;           // largura, altura e distância entre as cartas
+  let pos = 0, vel = 0, alvo = 0;         // posição, velocidade atual e velocidade desejada (px, px/s)
+  let raf = 0, ultimo = 0;
+  let arrastando = false, ultX = 0, ultT = 0, velDrag = 0;
+  let somLigado = false, somEmitido = false;
+
+  /* ---------- utilidades ---------- */
+  const pad = (n) => String(n).padStart(2, "0");
+  const EH_VIDEO = /\.(mp4|webm|ogv|mov|m4v)(\?.*)?$/i;
+  const extrasDe = (foto) => (foto.dataset.fotos || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const caixa = (r, raio) => ({
+    left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: raio
+  });
+
+  /* corte diagonal: as três faixas cruzam a tela (sentido 1 = esquerda → direita) */
+  function varrer(sentido, duracao, intervalo) {
+    const de = "translateX(calc(-100% - 40vh)) skewX(-20deg)";
+    const ate = "translateX(calc(100vw + 40vh)) skewX(-20deg)";
+    faixas.forEach((f, i) => {
+      f.animate(
+        sentido > 0 ? [{ transform: de }, { transform: ate }] : [{ transform: ate }, { transform: de }],
+        { duration: duracao, delay: i * intervalo, easing: "cubic-bezier(.65, 0, .25, 1)" }
+      );
+    });
+  }
+
+  /* ---------- tamanho das cartas e montagem da roda ---------- */
+  function medir() {
+    const w = palco.clientWidth, h = palco.clientHeight;
+    ch = h * (w < h ? 0.62 : 0.72);       // um pouco menores quando o quadro é vertical (celular)
+    cw = ch * 0.8;
+    step = cw * 1.12;
+    roda.style.setProperty("--cw", cw + "px");
+    roda.style.setProperty("--ch", ch + "px");
+  }
+
+  function montar(lista, titulo) {
+    roda.innerHTML = "";
+    cartas = [];
+    const n = lista.length;
+    // repete as fotos até cobrir a tela toda, para o giro nunca ter "buracos"
+    const reps = n > 1
+      ? Math.max(2, Math.ceil((Math.max(palco.clientWidth, window.innerWidth) + 2 * cw + step) / (n * step)))
+      : 1;
+
+    for (let r = 0; r < reps; r++) {
+      lista.forEach((src, i) => {
+        const c = document.createElement("div");
+        const q = document.createElement("div");
+        c.className = "lb-carta";
+        q.className = "lb-carta-img";
+        if (r > 0) c.setAttribute("aria-hidden", "true");
+                if (src) {
+          let midia;
+          if (EH_VIDEO.test(src)) {
+            midia = document.createElement("video");
+            midia.src = src + "#t=0.1";              // mostra o primeiro quadro enquanto não toca
+            midia.muted = true;
+            midia.setAttribute("muted", "");
+            midia.loop = true;
+            midia.setAttribute("playsinline", "");
+            midia.preload = "metadata";
+            midia.disablePictureInPicture = true;
+            c._video = midia;
+
+            const selo = document.createElement("span");
+            selo.className = "lb-selo";
+            selo.textContent = "▶ vídeo";
+            q.appendChild(selo);
+          } else {
+            midia = new Image();
+            midia.src = src;
+            midia.alt = r === 0 ? `${titulo} (foto ${i + 1} de ${n})` : "";
+            midia.draggable = false;
+          }
+          q.appendChild(midia);
+          c._img = midia;                            // recebe a paralaxe, seja foto ou vídeo
+        }
+        c._i = i;
+        c.appendChild(q);
+        roda.appendChild(c);
+        cartas.push(c);
+      });
+    }
+  }
+
+  /* ---------- desenha cada carta de acordo com a posição ---------- */
+  function desenhar() {
+    const N = cartas.length;
+    const L = N * step;
+    let melhor = 0, menor = Infinity;
+
+    cartas.forEach((c, k) => {
+      let x = (((k * step - pos) % L) + L) % L;   // dá a volta: é isso que faz o giro ser infinito
+      if (x > L / 2) x -= L;
+      if (N === 1) x = 0;
+
+      const d = x / step;                          // distância até o centro, em "cartas"
+      const ad = Math.abs(d);
+
+      if (ad > 4) {                                // longe da tela: não gasta tempo desenhando
+        if (c._vis !== false) { c.style.opacity = 0; c._vis = false; }
+        return;
+      }
+      c._vis = true;
+
+      const esc = Math.max(0.7, 1 - ad * 0.13);
+      const ang = Math.max(-50, Math.min(50, -d * 24));   // as laterais viram para dentro, como uma roda
+
+      c.style.transform = `translate3d(${x}px, 0, 0) rotateY(${ang}deg) scale(${esc})`;
+      c.style.opacity = Math.max(0, Math.min(1, 1.35 - ad * 0.38));
+      c.style.zIndex = 100 - Math.round(ad * 10);
+      if (c._img) c._img.style.transform = `skewX(8deg) translate3d(${-d * 7}%, 0, 0) scale(1.3)`;  // desentorta a foto + paralaxe
+
+      if (ad < menor) { menor = ad; melhor = k; }
+    });
+
+       if (melhor !== centro) aoMudarCentro(melhor);
+  }
+    /* quando outra carta chega ao centro: destaca, toca o vídeo (se for um) e ajusta a velocidade */
+  function aoMudarCentro(novo) {
+    const antigo = cartas[centro];
+    if (antigo) {
+      antigo.classList.remove("centro");
+      if (antigo._video) antigo._video.pause();
+    }
+
+    const nova = cartas[novo];
+    nova.classList.add("centro");
+    centro = novo;
+    contador.textContent = pad(nova._i + 1) + " / " + pad(total);
+
+    if (nova._video) nova._video.play().catch(() => {});
+    alvo = total > 1 ? (nova._video ? VELOCIDADE * FATOR_VIDEO : VELOCIDADE) : 0;   // dá tempo de ver o vídeo
+    lb.classList.toggle("video-no-centro", !!nova._video);
+    atualizarSom();
+  }
+
+  /* som: só o vídeo do centro pode tocar com áudio, e só se o botão estiver ligado */
+  function atualizarSom() {
+    const c = cartas[centro];
+    const ativo = somLigado && !!(c && c._video) && (estado === "abrindo" || estado === "aberto");
+
+    cartas.forEach((x) => { if (x._video) x._video.muted = !(ativo && x === c); });
+    btnSom.textContent = somLigado ? "🔊" : "🔇";
+    btnSom.setAttribute("aria-label", somLigado ? "Desativar som do vídeo" : "Ativar som do vídeo");
+
+    if (ativo !== somEmitido) {                    // avisa o resto do site (ver o passo 4, opcional)
+      somEmitido = ativo;
+      document.dispatchEvent(new CustomEvent("galeria-som", { detail: ativo }));
+    }
+  }
+
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (t - ultimo) / 1000 || 0);
+    ultimo = t;
+    if (!arrastando) {
+      vel += (alvo - vel) * (1 - Math.exp(-K * dt));  // volta suavemente à velocidade normal
+      pos += vel * dt;
+    }
+    desenhar();
+  }
+
+  const impulso = (dir) => { if (total > 1) vel += dir * step * K; };  // empurra exatamente uma foto
+
+  /* ---------- abrir ---------- */
+  function abrir(foto) {
+    if (estado !== "fechado") return;
+    estado = "abrindo";
+    origem = foto;
+
+    const img = foto.querySelector("img");
+    const capa = img && img.getAttribute("src");
+    let lista = [capa, ...extrasDe(foto)].filter(Boolean);
+    if (!lista.length) lista = [""];            // sem foto nenhuma: mostra só o degradê
+    total = lista.length;
+
+    const titulo = (foto.closest(".momento")?.querySelector("h2")?.textContent || "").trim();
+    tag.textContent = titulo;
+    titulao.textContent = titulo;
+    texto.textContent = (foto.querySelector(".segredo")?.textContent || "").trim();
+
+    lb.hidden = false;
+    lb.inert = false;
+    lb.classList.toggle("unica", total < 2);
+    document.documentElement.classList.add("travado");
+    somLigado = false;
+
+    medir();
+    montar(lista, titulo);
+    pos = total > 1 ? -step * 1.6 : 0;          // começa "atrás" para a roda dar uma arrancada ao abrir
+    vel = 0;
+    alvo = total > 1 ? VELOCIDADE : 0;
+    centro = -1;
+    desenhar();
+
+    // a miniatura "voa" até o palco
+    const T = foto.getBoundingClientRect();
+    const S = palco.getBoundingClientRect();
+    foto.classList.add("em-galeria");
+
+    voo.getAnimations().forEach((a) => a.cancel());
+    voo.style.backgroundImage = capa ? `url("${capa}")` : "";
+    Object.assign(voo.style, caixa(T, RAIO_FOTO), { display: "block", opacity: "1" });
+
+    void lb.offsetWidth;                        // garante que as transições do CSS comecem de "fechado"
+    lb.classList.add("aberto");
+    varrer(1, 420, 50);
+
+    const voar = voo.animate(
+      [caixa(T, RAIO_FOTO), caixa(S, RAIO_PALCO)],
+      { duration: 380, easing: "cubic-bezier(.2, .9, .15, 1)", fill: "forwards" }
+    );
+    voar.onfinish = () => {
+      const some = voo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" });
+      some.onfinish = () => {
+        voo.getAnimations().forEach((a) => a.cancel());
+        voo.style.display = "none";
+        if (estado === "abrindo") estado = "aberto";
+      };
+    };
+
+    // arrancada da roda, assim que ela aparece
+    setTimeout(() => {
+      if ((estado === "abrindo" || estado === "aberto") && total > 1) vel += step * K * 1.6;
+    }, 260);
+
+    cancelAnimationFrame(raf);
+    ultimo = performance.now();
+    raf = requestAnimationFrame(frame);
+    btnFechar.focus({ preventScroll: true });
+  }
+
+  /* ---------- fechar ---------- */
+  function fechar() {
+    if (estado !== "aberto" && estado !== "abrindo") return;
+    estado = "fechando";
+    cartas.forEach((c) => c._video && c._video.pause());
+    atualizarSom();
+
+    const S = palco.getBoundingClientRect();
+    const T = origem.getBoundingClientRect();     // onde a miniatura está agora
+
+    lb.classList.remove("aberto");
+    lb.inert = true;
+
+    voo.getAnimations().forEach((a) => a.cancel());
+    faixas.forEach((f) => f.getAnimations().forEach((a) => a.cancel()));
+    Object.assign(voo.style, caixa(S, RAIO_PALCO), { display: "block", opacity: "1" });
+    varrer(-1, 260, 30);
+
+    const volta = voo.animate(
+      [caixa(S, RAIO_PALCO), caixa(T, RAIO_FOTO)],
+      { duration: 320, easing: "cubic-bezier(.5, 0, .2, 1)", fill: "forwards" }
+    );
+    volta.onfinish = encerrar;
+  }
+
+  function encerrar() {
+    cancelAnimationFrame(raf);
+    voo.getAnimations().forEach((a) => a.cancel());
+    faixas.forEach((f) => f.getAnimations().forEach((a) => a.cancel()));
+    voo.style.display = "none";
+    lb.hidden = true;  
+    lb.classList.remove("video-no-centro");                           // some de vez: nada fica sobrando na tela
+    roda.innerHTML = "";
+    cartas = [];
+    origem.classList.remove("em-galeria");
+    document.documentElement.classList.remove("travado");
+    origem.focus({ preventScroll: true });
+    estado = "fechado";
+  }
+
+  /* ---------- eventos ---------- */
+    fotos.forEach((foto) => {
+    const n = extrasDe(foto).length;
+    const dica = foto.parentElement && foto.parentElement.querySelector(".dica");
+
+    if (n) {
+      // dia com mais fotos/vídeos: o clique abre o pop-up
+      foto.dataset.mais = n;                      // etiqueta "+N" na miniatura
+      foto.setAttribute("aria-haspopup", "dialog");
+      foto.addEventListener("click", () => abrir(foto));
+      if (dica) dica.textContent = "Toque para ver mais fotos.";
+    } else {
+      // dia sem mais fotos: nada de pop-up; o toque só mostra a mensagem secreta
+      foto.removeAttribute("aria-haspopup");
+      foto.setAttribute("aria-pressed", "false");
+      foto.addEventListener("click", () => {
+        const aberto = foto.classList.toggle("aberto");
+        foto.setAttribute("aria-pressed", aberto);
+      });
+      if (dica) dica.textContent = foto.querySelector(".segredo") ? "Toque na foto." : "";
+    }
+  });
+
+  btnSom.addEventListener("click", () => { somLigado = !somLigado; atualizarSom(); });
+
+  btnFechar.addEventListener("click", fechar);
+  $(".lb-fundo").addEventListener("click", fechar);
+  $(".lb-ant").addEventListener("click", () => impulso(-1));
+  $(".lb-prox").addEventListener("click", () => impulso(1));
+
+  document.addEventListener("keydown", (e) => {
+    if (estado !== "aberto" && estado !== "abrindo") return;
+    if (e.key === "Escape") fechar();
+    else if (e.key === "ArrowRight") impulso(1);
+    else if (e.key === "ArrowLeft") impulso(-1);
+  });
+
+  window.addEventListener("resize", () => { if (estado === "aberto" || estado === "abrindo") medir(); });
+
+  /* arrastar gira a roda; ao soltar, ela continua com a velocidade do gesto */
+  palco.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button") || total < 2) return;
+    arrastando = true;
+    ultX = e.clientX;
+    ultT = performance.now();
+    velDrag = 0;
+    palco.setPointerCapture(e.pointerId);
+    palco.classList.add("arrastando");
+  });
+
+  palco.addEventListener("pointermove", (e) => {
+    if (!arrastando) return;
+    const agora = performance.now();
+    const dx = e.clientX - ultX;
+    pos -= dx;
+    const dt = (agora - ultT) / 1000;
+    if (dt > 0) velDrag = velDrag * 0.6 + (-dx / dt) * 0.4;
+    ultX = e.clientX;
+    ultT = agora;
+  });
+
+  function soltar() {
+    if (!arrastando) return;
+    arrastando = false;
+    palco.classList.remove("arrastando");
+    if (performance.now() - ultT > 80) velDrag = 0;   // parou antes de soltar: não lança
+    vel = Math.max(-2500, Math.min(2500, velDrag));
+  }
+  palco.addEventListener("pointerup", soltar);
+  palco.addEventListener("pointercancel", soltar);
+})();
   </script>
 </body>
 </html>

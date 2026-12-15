@@ -818,3 +818,350 @@ main { position: relative; z-index: 1; }
   font: italic 700 .8rem/1 var(--p3);
   transform: skewX(10deg);
 }
+/* ============ GALERIA DOS MOMENTOS ============ */
+html { scrollbar-gutter: stable; }
+html.travado { overflow: hidden; }
+
+.foto.em-galeria { visibility: hidden; }
+
+/* etiqueta "+N" nas fotos que têm mais fotos do mesmo dia */
+.foto[data-mais]::before {
+  content: "+" attr(data-mais);
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  padding: 3px 16px;
+  background: linear-gradient(90deg, var(--turquesa), #4aa3ff);
+  color: #04121f;
+  font: italic 700 1.15rem/1.3 "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .08em;
+  transform: skewX(-14deg);
+}
+
+.lb {
+  --g1: var(--turquesa);
+  --g2: #4aa3ff;
+  --p3: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 4vh 4vw;
+}
+.lb[hidden] { display: none; }
+
+/* ---------- fundo: escurece e desfoca a página ---------- */
+.lb-fundo {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 26, 46, .6);           /* quanto o fundo escurece */
+  backdrop-filter: blur(10px);               /* quanto o fundo desfoca */
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.lb.aberto .lb-fundo { opacity: 1; transition-duration: .2s; }
+
+/* ---------- faixas diagonais que cortam a tela ---------- */
+.lb-faixa {
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 42vw;
+  height: 130%;
+  z-index: 3;
+  pointer-events: none;
+  transform: translateX(calc(-100% - 40vh)) skewX(-20deg);   /* fora da tela até serem animadas */
+}
+.lb-f1 { background: var(--g1); }
+.lb-f2 { background: var(--g2); width: 28vw; }
+.lb-f3 { background: #fff; width: 9vw; }
+
+/* ---------- quadro e palco ---------- */
+.lb-quadro {
+  --prop: 1.6;                                              /* proporção do quadro (largura / altura) */
+  position: relative;
+  z-index: 1;
+  width: min(1000px, 100%, calc(80vh * var(--prop)));
+  aspect-ratio: var(--prop);
+}
+
+.lb-palco {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  color: var(--texto);
+  background:
+    radial-gradient(60% 80% at 50% 45%, color-mix(in srgb, var(--g1) 24%, transparent), transparent 70%),
+    linear-gradient(145deg, var(--mar-fundo), var(--abismo));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--g1) 45%, transparent),
+    0 0 50px color-mix(in srgb, var(--g1) 35%, transparent),
+    0 30px 90px rgba(0, 0, 0, .55);
+  opacity: 0;
+  transition: opacity .12s ease;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.lb.aberto .lb-palco { opacity: 1; transition: opacity .12s ease .26s; }
+.lb-palco.arrastando { cursor: grabbing; }
+
+/* listras diagonais deslizando no fundo do palco (o loop é contínuo, sem "pulo") */
+.lb-palco::before {
+  content: "";
+  position: absolute;
+  inset: -120px;
+  pointer-events: none;
+  background: repeating-linear-gradient(115deg, transparent 0 36px, color-mix(in srgb, var(--g1) 10%, transparent) 36px 72px);
+  animation: lb-listras 2.4s linear infinite;
+}
+@keyframes lb-listras { to { transform: translate3d(65.2px, 30.4px, 0); } }
+
+/* nome do momento em letras gigantes, só o contorno, passando ao fundo */
+.lb-titulao {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font: italic 700 clamp(6rem, 17vw, 13rem)/1 var(--p3);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(217, 244, 242, .14);
+  pointer-events: none;
+  animation: lb-deriva 16s ease-in-out infinite alternate;
+}
+@keyframes lb-deriva { from { transform: translateX(8%); } to { transform: translateX(-28%); } }
+
+/* a miniatura "voa" até o palco (e de volta) por este elemento */
+.lb-voo {
+  position: fixed;
+  z-index: 5;
+  display: none;
+  pointer-events: none;
+  background: linear-gradient(145deg, var(--turquesa), var(--oceano)) center / cover no-repeat;
+}
+
+/* ---------- roda de fotos ---------- */
+.lb-roda {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+.lb.aberto .lb-roda { opacity: 1; transition: opacity .25s ease .3s; }
+
+.lb-carta {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cw);
+  height: var(--ch);
+  margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* "carta sombra" colorida que salta para trás da foto que está no centro */
+.lb-carta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  opacity: 0;
+  transform: skewX(-8deg) translate(-4px, 4px) scale(.94);
+  transition: opacity .15s ease, transform .35s cubic-bezier(.2, 1.7, .4, 1);
+}
+.lb-carta.centro::before { opacity: 1; transform: skewX(-8deg) translate(-16px, 14px) scale(1); }
+
+/* moldura em paralelogramo: inclinação por transform (leve para o navegador) */
+.lb-carta-img {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  transform: skewX(-8deg);
+  background: linear-gradient(145deg, var(--turquesa), var(--oceano));  /* aparece se a foto não existir */
+  transition: box-shadow .25s ease;
+}
+.lb-carta.centro .lb-carta-img {
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .9), inset 0 0 45px color-mix(in srgb, var(--g1) 45%, transparent);
+}
+.lb-carta-img img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+
+.lb-vinheta {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(3, 26, 46, .85), transparent);
+}
+
+/* ---------- elementos do menu (entram rápido, com "tranco") ---------- */
+.lb-anima {
+  opacity: 0;
+  translate: var(--dx, -60px) 0;
+  transition: translate .2s ease, opacity .15s ease;
+}
+.lb.aberto .lb-anima {
+  opacity: 1;
+  translate: 0 0;
+  transition: translate .45s cubic-bezier(.2, 1.6, .4, 1), opacity .2s ease;
+  transition-delay: calc(.3s + var(--i, 0) * .05s);
+}
+
+/* etiqueta com o nome do momento */
+.lb-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 6;
+  max-width: calc(100% - 100px);
+  padding: 4px 30px 4px 18px;
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+  color: #04121f;
+  font: italic 700 1.35rem/1.3 var(--p3);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.lb-legenda {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lb-texto {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--titulo);
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+  line-height: 1.25;
+  text-shadow: 0 2px 16px rgba(3, 26, 46, .8);
+}
+.lb-contador {
+  flex: none;
+  padding: 4px 14px;
+  background: rgba(3, 26, 46, .65);
+  border: 1px solid color-mix(in srgb, var(--g1) 55%, transparent);
+  font: italic 700 1.5rem/1.1 var(--p3);
+  letter-spacing: .08em;
+  transform: skewX(-14deg);
+}
+
+/* ---------- setas e botão de fechar ---------- */
+.lb-seta, .lb-fechar {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transform: skewX(-12deg);
+  transition: transform .2s cubic-bezier(.2, 1.5, .4, 1), background .2s ease, color .2s ease;
+}
+.lb-seta svg, .lb-fechar svg { width: 22px; height: 22px; transform: skewX(12deg); }
+
+.lb-seta {
+  position: absolute;
+  top: 50%;
+  z-index: 6;
+  width: 50px;
+  height: 50px;
+  margin-top: -25px;
+  border: 1px solid rgba(217, 244, 242, .45);
+  background: rgba(3, 26, 46, .6);
+  color: var(--texto);
+}
+.lb-ant  { left: 14px; }
+.lb-prox { right: 14px; --dx: 60px; }
+
+.lb-fechar {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  z-index: 7;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  color: #04121f;
+}
+.lb-seta:hover { background: linear-gradient(135deg, var(--g1), var(--g2)); color: #04121f; transform: skewX(-12deg) scale(1.1); }
+.lb-seta:active, .lb-fechar:active { transform: skewX(-12deg) scale(.92); }
+.lb-fechar:hover { transform: skewX(-12deg) scale(1.12) rotate(4deg); }
+
+/* foto única: sem setas nem contador */
+.lb.unica .lb-seta, .lb.unica .lb-contador { display: none; }
+
+@media (max-width: 700px) {
+  .lb-quadro { --prop: .8; width: min(100%, calc(76vh * var(--prop))); }
+  .lb-tag { font-size: 1.1rem; }
+  .lb-seta { width: 42px; height: 42px; margin-top: -21px; }
+  .lb-fechar { top: -14px; right: -4px; }
+}
+
+/* ---------- vídeos na roda do pop-up ---------- */
+.lb-carta-img video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* selo "▶ vídeo" no canto da carta */
+.lb-selo {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  z-index: 2;
+  padding: 2px 12px;
+  background: rgba(3, 26, 46, .75);
+  font: italic 700 .95rem/1.4 var(--p3);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* botão de som: só aparece quando há um vídeo no centro da roda */
+.lb-som {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(217, 244, 242, .45);
+  background: rgba(3, 26, 46, .6);
+  color: var(--texto);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transform: skewX(-12deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s cubic-bezier(.2, 1.5, .4, 1), background .2s ease;
+}
+.lb.aberto.video-no-centro .lb-som { opacity: 1; pointer-events: auto; }
+.lb-som:hover { background: linear-gradient(135deg, var(--g1), var(--g2)); transform: skewX(-12deg) scale(1.1); }
+.lb-som:active { transform: skewX(-12deg) scale(.92); }
